@@ -1,20 +1,31 @@
-#Vanda 2013 Data Analysis For Publication
+# Vanda 2013 Data Analysis For Publication
 
-These data were collected in 2013 with goal(s) of determining whether different layers or features of pinnacles differed from one another and whether depth influenced microbial community structure. From a hypothesis testing view this is 
-*Hypothesis 1*: Microbial community composition differs between pinnacle features. 
-*Null 1*: There are no differences in microbial community composition between communities in different pinnacle features. 
+These data were collected in 2013 with goal(s) of determining whether different layers or features of pinnacles differed from one another and whether depth influenced microbial community structure. From a hypothesis testing view this is:
+ 
+***Hypothesis 1***: Microbial community composition differs between pinnacle features. 
 
-*Hypothesis 2*:Microbial communities differ in between 19 and 31 meters depth.
-*Null 2* There are no difference in microbial community composition in the two depths. 
+***Null 1***: There are no differences in microbial community composition between communities in different pinnacle features. 
 
-We will use dada2 to analyze the 16S rRNA data following the dada2 tutorial.
+
+***Hypothesis 2***:Microbial communities differ in between 19 and 31 meters depth.
+
+***Null 2***:There are no difference in microbial community composition in the two depths. 
+
+## We will use dada2 to do quality control on the 16S rRNA data following the dada2 tutorial.
+
+Before we begin, you need to download:
+1. All of the fasta files associated with this project
+1. The metadata file (available here: 
+1. A silva training set (available here: https://zenodo.org/record/4587955#.Y02jLy1h2L4)
+
+Throughout, you will need to edit the file paths to match your file system. 
 
 First, set working directory, load packages, and point to data
 ```{r}
 #if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 #BiocManager::install("dada2", version = "3.11")
-setwd("/Volumes/Seagate Portable Drive/AntarcticLakes_16S")
+setwd("/AntarcticLakes_16S") # set this to wherever you've placed your files. 
 library(dada2); packageVersion("dada2")
 path<-"../Vanda_2013/trimmed_fastq/paired/"
 
@@ -100,9 +111,11 @@ sum(V2013_seqtab.nochim)/sum(V2013_seqtab)
 Okay, we have 238 bimearas but again they only make up ~0.05% of the community. Good.
 
 Now we need to classify the sequences. We are including trying the reverse compliment. This is becasue they fail to classify without this and it would make sense for them to be reverse complemented because the reverse reads have quality scores more similar to forward reads above (I told you this would be relevant later). 
+
+You will need to download the silva training set - I used v132 which is available here: https://zenodo.org/record/4587955#.Y02jLy1h2L4
 ```{r}
 
-taxa <- assignTaxonomy(V2013_seqtab.nochim, "../../Methods/silva_nr_v138_train_set.fa.gz", multithread=FALSE,tryRC=TRUE)
+taxa <- assignTaxonomy(V2013_seqtab.nochim, "../../Methods/silva_nr_v138_train_set.fa.gz", multithread=FALSE,tryRC=TRUE) #set this to wherever you have your training set. 
 
 
 taxa.print <- taxa # Removing sequence rownames for display only
@@ -110,7 +123,7 @@ rownames(taxa.print) <- NULL
 head(taxa.print)
 
 ```
-Now we can do analyses in phyloseq
+## Now we can do analyses in phyloseq
 
 First I need to open the packages and make the dada2 output readable to phyloseq
 
@@ -122,7 +135,7 @@ library(ggplot2)
 library("ape")
 theme_set(theme_bw())
 
-samdf<-read.csv("../VandaMetadata.csv", row.names=1)
+samdf<-read.csv("../VandaMetadata.csv", row.names=1) # you will need to set this to where you have saved the metadata file. 
 samples.out <- rownames(V2013_seqtab.nochim)
 rownames(samdf) <- samples.out
 
