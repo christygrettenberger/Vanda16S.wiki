@@ -15,7 +15,7 @@ These data were collected in 2013 with goal(s) of determining whether different 
 
 Before we begin, you need to download:
 1. All of the fasta files associated with this project
-1. The metadata file (available here: 
+1. The metadata file (available here: https://github.com/christygrettenberger/Vanda16S/blob/74d7ef3c9e74a5744378ddcf43ecb83cd1c76be2/VandaMetadata.csv)
 1. A silva training set (available here: https://zenodo.org/record/4587955#.Y02jLy1h2L4)
 
 Throughout, you will need to edit the file paths to match your file system. 
